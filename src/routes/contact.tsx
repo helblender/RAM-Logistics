@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { z } from "zod";
 import { MapPin, Phone, User, FileText, MessageCircle, Send } from "lucide-react";
 import { PageHero } from "@/components/site/Sections";
@@ -35,6 +35,13 @@ const field = "mt-1 w-full rounded-md border border-input bg-background px-3 py-
 
 function Contact() {
   const { service } = Route.useSearch();
+  const [selectedService, setSelectedService] = useState("");
+  useEffect(() => {
+    setSelectedService(
+      service === "Other" || SERVICES.some((option) => option.title === service) ? service ?? "" : "",
+    );
+  }, [service]);
+
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
 
@@ -90,7 +97,7 @@ function Contact() {
               <div><label htmlFor="email" className="text-sm font-semibold">Email Address *</label><input id="email" name="email" type="email" autoComplete="email" className={field} {...aria("email")} /><Err k="email" /></div>
               <div><label htmlFor="phone" className="text-sm font-semibold">Phone Number *</label><input id="phone" name="phone" type="tel" autoComplete="tel" className={field} {...aria("phone")} /><Err k="phone" /></div>
               <div className="sm:col-span-2"><label htmlFor="service" className="text-sm font-semibold">Service Required *</label>
-                <select id="service" name="service" defaultValue={service ?? ""} className={field} {...aria("service")}>
+                <select id="service" name="service" value={selectedService} onChange={(event) => setSelectedService(event.target.value)} className={field} {...aria("service")}>
                   <option value="">Select a service</option>
                   {SERVICES.map((s) => <option key={s.slug}>{s.title}</option>)}
                   <option>Other</option>

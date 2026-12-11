@@ -15,10 +15,15 @@ dist-ssr
 .tanstack/**
 .nitro
 *.local
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
 
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars
+.dev.vars.*
 
 # Editor directories and files
 .vscode/*
@@ -30,6 +35,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
-# TypeScript build info
-*.tsbuildinfo
